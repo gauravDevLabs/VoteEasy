@@ -1,5 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -212,6 +214,18 @@ The election process has **4 main phases:**
 
 Feel free to ask me about any specific part of the process! I can explain registration, campaign phases, voting procedures, the Electoral College, or anything else about elections.`;
 }
+
+// --- Serve frontend in production ---
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const distPath = path.join(__dirname, '..', 'dist');
+
+app.use(express.static(distPath));
+
+// Catch-all: serve index.html for any non-API route (client-side routing)
+app.get('{*path}', (req, res) => {
+  res.sendFile(path.join(distPath, 'index.html'));
+});
 
 app.listen(PORT, () => {
   console.log(`🗳️  VoteEasy API server running on http://localhost:${PORT}`);
