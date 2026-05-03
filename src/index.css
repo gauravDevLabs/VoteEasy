@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #1a1a2e;
+    color: #c4c4d4;
+  }
+
+  /* Custom scrollbar — neumorphic dark */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1a1a2e;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a4a;
+    border-radius: 4px;
+    border: 2px solid #1a1a2e;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a5a;
+  }
+}
+
+@layer components {
+  /* Core Neumorphic Card — raised from surface */
+  .neu-card {
+    @apply bg-neu-surface rounded-2xl;
+    box-shadow: 6px 6px 14px #111122, -6px -6px 14px #252545;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  .neu-card-hover {
+    @apply neu-card transition-all duration-300 cursor-pointer;
+  }
+
+  .neu-card-hover:hover {
+    box-shadow: 8px 8px 18px #111122, -8px -8px 18px #252545, 0 0 15px rgba(99, 102, 241, 0.15);
+    transform: translateY(-2px);
+    border-color: rgba(99, 102, 241, 0.15);
+  }
+
+  /* Inset / pressed card */
+  .neu-inset {
+    @apply bg-neu-deep rounded-2xl;
+    box-shadow: inset 4px 4px 10px #111122, inset -4px -4px 10px #252545;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 via-primary-300 to-accent-cyan;
+  }
+
+  /* Gradient background */
+  .gradient-bg {
+    @apply bg-gradient-to-br from-primary-600 via-primary-500 to-primary-400;
+  }
+
+  /* Primary button — raised neumorphic with glow */
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-200;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    box-shadow: 4px 4px 10px #111122, -4px -4px 10px #252545, 0 0 15px rgba(99, 102, 241, 0.2);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 4px 4px 10px #111122, -4px -4px 10px #252545, 0 0 25px rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: inset 2px 2px 6px rgba(0,0,0,0.3), 0 0 15px rgba(99, 102, 241, 0.2);
+  }
+
+  .btn-primary:focus {
+    @apply outline-none ring-2 ring-primary-400/50 ring-offset-2 ring-offset-neu-bg;
+  }
+
+  /* Secondary button — outlined neumorphic */
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-semibold text-primary-300 transition-all duration-200;
+    background: #1e1e34;
+    box-shadow: 4px 4px 10px #111122, -4px -4px 10px #252545;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 4px 4px 10px #111122, -4px -4px 10px #252545, 0 0 15px rgba(99, 102, 241, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary:active {
+    transform: translateY(0);
+    box-shadow: inset 2px 2px 6px #111122, inset -2px -2px 6px #252545;
+  }
+
+  .btn-secondary:focus {
+    @apply outline-none ring-2 ring-primary-400/50 ring-offset-2 ring-offset-neu-bg;
+  }
+
+  /* Input field — inset neumorphic */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl text-gray-200 placeholder-gray-500 transition-all duration-200;
+    background: #151525;
+    box-shadow: inset 3px 3px 8px #111122, inset -3px -3px 8px #252545;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  .input-field:focus {
+    @apply outline-none;
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: inset 3px 3px 8px #111122, inset -3px -3px 8px #252545, 0 0 10px rgba(99, 102, 241, 0.15);
+  }
+
+  /* Page container */
+  .page-container {
+    @apply min-h-screen transition-colors duration-300;
+    background: #1a1a2e;
+  }
+
+  /* Section titles */
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-white;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-gray-400 max-w-2xl;
+  }
+
+  /* Chat bubbles — neumorphic */
+  .chat-bubble-user {
+    @apply rounded-2xl rounded-br-md px-5 py-3 text-white;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    box-shadow: 4px 4px 10px #111122, -4px -4px 10px #252545, 0 0 10px rgba(99, 102, 241, 0.15);
+  }
+
+  .chat-bubble-ai {
+    @apply rounded-2xl rounded-bl-md px-5 py-3 text-gray-200;
+    background: #1e1e34;
+    box-shadow: 4px 4px 10px #111122, -4px -4px 10px #252545;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  /* Timeline connector */
+  .timeline-connector {
+    @apply absolute left-6 top-12 bottom-0 w-0.5;
+    background: linear-gradient(to bottom, #6366f1, #22d3ee);
+  }
+
+  /* Neumorphic icon container */
+  .neu-icon {
+    @apply flex items-center justify-center rounded-xl;
+    box-shadow: 3px 3px 8px #111122, -3px -3px 8px #252545;
+  }
+
+  /* Neumorphic pill / badge */
+  .neu-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium;
+    background: #1e1e34;
+    box-shadow: 3px 3px 8px #111122, -3px -3px 8px #252545;
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+  }
+
+  /* Neumorphic progress bar track */
+  .neu-progress-track {
+    @apply w-full h-2 rounded-full;
+    background: #151525;
+    box-shadow: inset 2px 2px 4px #111122, inset -2px -2px 4px #252545;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
